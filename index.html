@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0a">
+  <meta name="description" content="KRAAI RECON — a homebrew reconnaissance toolkit for PlayStation 4.">
+  <title>KRAAI RECON — PS4 Recon Toolkit</title>
+  <style>
+    :root {
+      --bg:#090a09; --panel:#111310; --panel2:#171914; --gold:#d6ad55;
+      --gold2:#f0d18a; --text:#f2f0e9; --muted:#a5a397; --line:rgba(214,173,85,.22);
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    header{position:sticky;top:0;z-index:5;background:rgba(9,10,9,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-weight:900;letter-spacing:.13em;font-size:19px}
+    .brand span{color:var(--gold)}
+    .navlinks{display:flex;gap:27px;color:var(--muted);font-size:13px}
+    .navlinks a:hover,.social a:hover{color:var(--gold2)}
+    .navright{display:flex;align-items:center;gap:17px}
+    .social{font-size:13px;color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border:1px solid var(--gold);border-radius:5px;background:var(--gold);color:#17130a;font-size:13px;font-weight:800;letter-spacing:.06em;transition:.2s}
+    .btn:hover{background:var(--gold2);transform:translateY(-2px)}
+    .btn.outline{background:transparent;color:var(--gold2)}
+    .btn.outline:hover{background:rgba(214,173,85,.1)}
+    .hero{position:relative;overflow:hidden;padding:112px 0 94px;border-bottom:1px solid var(--line)}
+    .hero:before{content:"";position:absolute;width:620px;height:620px;right:-150px;top:-210px;border:1px solid rgba(214,173,85,.13);border-radius:50%;box-shadow:0 0 0 45px rgba(214,173,85,.025),0 0 0 95px rgba(214,173,85,.018)}
+    .hero:after{content:"";position:absolute;width:360px;height:360px;right:-20px;top:-80px;border:1px solid rgba(214,173,85,.12);border-radius:50%}
+    .eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+    h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.065em;margin:19px 0 22px;max-width:760px}
+    h1 em{font-style:normal;color:var(--gold)}
+    .lead{max-width:590px;color:#b8b6aa;font-size:18px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-meta{display:flex;gap:30px;margin-top:55px;color:var(--muted);font-size:12px;letter-spacing:.04em}
+    .hero-meta strong{display:block;color:var(--text);font-size:13px;margin-bottom:3px}
+    section{padding:82px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}
+    h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;line-height:1.1;margin:10px 0 0}
+    .section-head p{max-width:440px;color:var(--muted);margin:0;font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:7px;padding:25px;min-height:190px}
+    .num{color:var(--gold);font-size:11px;letter-spacing:.15em;font-weight:800}
+    .card h3{margin:20px 0 8px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .download{background:linear-gradient(120deg,#17160f,#10110e 65%);border:1px solid rgba(214,173,85,.35);border-radius:9px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .download h2{font-size:30px}
+    .download p{color:var(--muted);font-size:14px;margin:10px 0 0}
+    .status{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+    .release{margin-top:16px;color:var(--muted);font-size:12px}
+    .community{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .community a{display:flex;justify-content:space-between;align-items:center;padding:25px;border:1px solid var(--line);background:var(--panel);border-radius:7px;transition:.2s}
+    .community a:hover{border-color:var(--gold);transform:translateY(-2px)}
+    .community strong{display:block;font-size:17px}
+    .community small{color:var(--muted)}
+    .arrow{color:var(--gold);font-size:22px}
+    footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:12px}
+    .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .gold{color:var(--gold)}
+    @media(max-width:760px){
+      .navlinks{display:none}.social{display:none}.hero{padding:82px 0 70px}
+      .grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}
+      .download{display:block}.download .btn{margin-top:22px}.community{grid-template-columns:1fr}
+      .hero-meta{gap:18px;flex-wrap:wrap}
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#top" aria-label="Home">KRAAI<span>.</span></a>
+        <div class="navlinks">
+          <a href="#features">FEATURES</a><a href="#download">DOWNLOAD</a><a href="#community">COMMUNITY</a>
+        </div>
+        <div class="navright">
+          <a class="social" href="https://www.youtube.com/@opensourcerz" target="_blank" rel="noopener">YOUTUBE ↗</a>
+          <a class="btn outline" href="https://discord.gg/sKD49hZgFe" target="_blank" rel="noopener">JOIN DISCORD</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Independent homebrew project · PlayStation 4</div>
+        <h1><span id="projectName">KRAAI</span><br><em>RECON.</em></h1>
+        <p class="lead">A reconnaissance toolkit built for the PlayStation 4. Network visibility, useful utilities and a project that keeps evolving.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#download">EXPLORE DOWNLOADS <span>↓</span></a>
+          <a class="btn outline" href="#features">DISCOVER FEATURES</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>PLATFORM</strong>PlayStation 4</div>
+          <div><strong>PROJECT TYPE</strong>Homebrew / Utility</div>
+          <div><strong>STATUS</strong>In development</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">What it does</div><h2>Built to explore.</h2></div>
+          <p>A focused interface for network-related information and practical reconnaissance utilities. Features will expand as development continues.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="num">01 / NETWORK</div><h3>Network tools</h3><p>Useful network information and diagnostic utilities in one PS4 interface.</p></article>
+          <article class="card"><div class="num">02 / LOOKUPS</div><h3>Domain & IP info</h3><p>Quick reference tools for looking up public domain and IP information.</p></article>
+          <article class="card"><div class="num">03 / DISCOVERY</div><h3>Recon workspace</h3><p>A central place for supported discovery features, results and project utilities.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <div class="download">
+          <div>
+            <div class="status"><span class="dot"></span> Release information</div>
+            <h2>Get the latest build.</h2>
+            <p>The download will be available here when a public PKG release is ready.</p>
+            <div class="release">CURRENT VERSION: <span class="gold" id="version">Coming soon</span> &nbsp;·&nbsp; FILE: PS4 PKG</div>
+          </div>
+          <a class="btn" id="downloadButton" href="#" aria-disabled="true" onclick="return false">COMING SOON</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Follow the project</div><h2>Stay connected.</h2></div>
+          <p>Follow development updates, share feedback and keep up with new builds.</p>
+        </div>
+        <div class="community">
+          <a href="https://www.youtube.com/@opensourcerz" target="_blank" rel="noopener">
+            <span><strong>YouTube <span class="gold">@opensourcerz</span></strong><small>Videos, updates and project content</small></span><span class="arrow">↗</span>
+          </a>
+          <a href="https://discord.gg/sKD49hZgFe" target="_blank" rel="noopener">
+            <span><strong>Discord community</strong><small>Join the server and follow development</small></span><span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© <span id="year"></span> <span class="gold">KRAAI RECON</span> · Independent project</span>
+      <span>Not affiliated with or endorsed by Sony Interactive Entertainment.</span>
+    </div>
+  </footer>
+  <script>
+    // Easy branding edits:
+    // Change "KRAAI" to "CROW" below whenever you decide.
+    const SITE_NAME = "KRAAI";
+    document.title = SITE_NAME + " RECON — PS4 Recon Toolkit";
+    document.getElementById("projectName").textContent = SITE_NAME;
+    document.querySelector(".brand").innerHTML = SITE_NAME + '<span>.</span>';
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // When you have a public PKG, set its URL and version here.
+    const PKG_URL = "";
+    const VERSION = "Coming soon";
+    document.getElementById("version").textContent = VERSION;
+    if (PKG_URL) {
+      const button = document.getElementById("downloadButton");
+      button.href = PKG_URL;
+      button.removeAttribute("aria-disabled");
+      button.removeAttribute("onclick");
+      button.textContent = "DOWNLOAD PKG ↓";
+    }
+  </script>
+</body>
+</html>
