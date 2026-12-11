@@ -19,6 +19,7 @@
 }
 
 * {box-sizing:border-box}
+html {scroll-behavior:smooth}
 
 body {
   margin:0;
@@ -38,12 +39,13 @@ a {color:inherit;text-decoration:none}
 header {
   position:sticky;
   top:0;
-  background:rgba(9,10,9,.95);
+  z-index:10;
+  background:rgba(9,10,9,.96);
   border-bottom:1px solid var(--line);
 }
 
 nav {
-  height:74px;
+  min-height:74px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -51,23 +53,39 @@ nav {
 }
 
 .brand {
+  font-size:20px;
   font-weight:900;
   letter-spacing:3px;
 }
 
-.brand span,.gold {color:var(--gold)}
+.gold {color:var(--gold)}
 
-.links {
+.navlinks {
   display:flex;
-  gap:24px;
-  color:var(--muted);
-  font-size:12px;
+  align-items:center;
+  gap:12px;
 }
 
-.links a:hover {color:var(--gold2)}
+.navlinks a {
+  padding:9px 16px;
+  border:1px solid var(--line);
+  border-radius:5px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+.navlinks a:hover,
+.navlinks a.active {
+  border-color:var(--gold);
+  color:var(--gold2);
+  background:rgba(214,173,85,.08);
+}
 
 .hero {
-  padding:105px 0 75px;
+  padding:110px 0 85px;
   border-bottom:1px solid var(--line);
   background:radial-gradient(
     ellipse at 80% 15%,
@@ -84,78 +102,101 @@ nav {
 }
 
 h1 {
-  font-size:clamp(50px,8vw,82px);
+  font-size:clamp(50px,8vw,85px);
   letter-spacing:-4px;
   line-height:1;
-  margin:18px 0;
+  margin:20px 0;
 }
 
+h1 span {color:var(--gold)}
+
 .lead {
-  max-width:610px;
+  max-width:620px;
   color:var(--muted);
   font-size:17px;
 }
 
-section {padding:70px 0}
+section {padding:75px 0}
 
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
+.section-title {
+  margin-bottom:30px;
 }
 
-.card {
+.section-title h2 {
+  font-size:32px;
+  margin:8px 0;
+}
+
+.section-title p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.projects {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.project {
   display:flex;
   flex-direction:column;
-  min-height:290px;
-  padding:28px;
+  min-height:310px;
+  padding:30px;
   background:linear-gradient(145deg,#191a13,var(--panel));
   border:1px solid var(--line);
   border-radius:7px;
   transition:.2s;
 }
 
-.card:hover {
+.project:hover {
   border-color:var(--gold);
-  transform:translateY(-3px);
+  transform:translateY(-4px);
 }
 
-.tag {
+.number {
   color:var(--gold);
-  font-size:10px;
+  font-size:11px;
   font-weight:bold;
   letter-spacing:2px;
 }
 
-.card h2 {
-  font-size:28px;
-  margin:14px 0 8px;
+.project h3 {
+  font-size:29px;
+  margin:18px 0 10px;
 }
 
-.card p {
+.project p {
   color:var(--muted);
   font-size:14px;
-  max-width:470px;
   margin:0;
 }
 
-.meta {
+.tags {
   display:flex;
-  gap:20px;
   flex-wrap:wrap;
+  gap:9px;
   margin-top:22px;
+}
+
+.tags span {
+  border:1px solid var(--line);
+  padding:5px 10px;
+  border-radius:3px;
   color:var(--muted);
-  font-size:11px;
+  font-size:10px;
 }
 
 .open {
   margin-top:auto;
-  padding-top:28px;
+  padding-top:30px;
   color:var(--gold2);
   font-size:12px;
   font-weight:bold;
   letter-spacing:1px;
 }
+
+.project:hover .open {color:var(--gold)}
 
 footer {
   border-top:1px solid var(--line);
@@ -165,10 +206,27 @@ footer {
 }
 
 @media(max-width:650px) {
-  .links {gap:12px;font-size:10px}
-  .hero {padding:75px 0 55px}
-  .grid {grid-template-columns:1fr}
-  .card {min-height:250px}
+  nav {
+    flex-wrap:wrap;
+    padding:15px 0;
+  }
+
+  .navlinks {
+    width:100%;
+  }
+
+  .navlinks a {
+    flex:1;
+    text-align:center;
+    padding:9px 5px;
+    font-size:10px;
+  }
+
+  .hero {padding:75px 0 60px}
+
+  .projects {grid-template-columns:1fr}
+
+  .project {min-height:270px}
 }
 </style>
 </head>
@@ -178,13 +236,17 @@ footer {
 <header>
 <div class="wrap">
 <nav>
-<a class="brand" href="projects.html">KRAAI<span>.</span></a>
 
-<div class="links">
-<a href="projects.html">PROJECTS</a>
+<a class="brand" href="projects.html">
+KRAAI<span class="gold">.</span>
+</a>
+
+<div class="navlinks">
+<a href="projects.html" class="active">PROJECTS</a>
 <a href="index.html">KRAAI RECON</a>
 <a href="kraaitje-menu.html">KRAAITJE MENU</a>
 </div>
+
 </nav>
 </div>
 </header>
@@ -193,60 +255,75 @@ footer {
 
 <section class="hero">
 <div class="wrap">
+
 <div class="eyebrow">INDEPENDENT PROJECTS</div>
 
-<h1>KRAAI <span class="gold">Projects.</span></h1>
+<h1>KRAAI <span>Projects.</span></h1>
 
 <p class="lead">
-A collection of independent projects and experiments.
-Select a project to explore its features and development.
+A collection of independent projects, tools and experiments.
+Explore the projects below to learn more about their features
+and development.
 </p>
+
 </div>
 </section>
 
 <section>
 <div class="wrap">
 
-<div class="grid">
-
-<a class="card" href="index.html">
-<div class="tag">01 / HOMEBREW · PLAYSTATION 4</div>
-
-<h2>KRAAI RECON<span class="gold">.</span></h2>
-
-<p>
-A reconnaissance toolkit for PlayStation 4,
-bringing network lookups, diagnostics and practical
-utilities together in a controller-friendly interface.
-</p>
-
-<div class="meta">
-<span>PS4</span>
-<span>Homebrew utility</span>
-<span>v0.8.1 beta</span>
+<div class="section-title">
+<div class="eyebrow">PROJECT DIRECTORY</div>
+<h2>Explore projects.</h2>
+<p>Select a project to open its dedicated page.</p>
 </div>
 
-<div class="open">EXPLORE PROJECT ↗</div>
+<div class="projects">
+
+<a class="project" href="index.html">
+
+<div class="number">01 / PLAYSTATION 4 HOMEBREW</div>
+
+<h3>KRAAI RECON<span class="gold">.</span></h3>
+
+<p>
+A reconnaissance toolkit built for PlayStation 4.
+Featuring network lookups, diagnostics, utilities
+and a controller-friendly interface.
+</p>
+
+<div class="tags">
+<span>PS4</span>
+<span>HOMEBREW</span>
+<span>UTILITY</span>
+<span>V0.8.1 BETA</span>
+</div>
+
+<div class="open">VIEW PROJECT ↗</div>
+
 </a>
 
-<a class="card" href="kraaitje-menu.html">
-<div class="tag">02 / GTA V · PLAYSTATION 4</div>
+<a class="project" href="kraaitje-menu.html">
 
-<h2>Kraaitje Menu<span class="gold">.</span></h2>
+<div class="number">02 / GRAND THEFT AUTO V</div>
+
+<h3>Kraaitje Menu<span class="gold">.</span></h3>
 
 <p>
 An independent GTA V mod menu project for PlayStation 4,
-featuring a custom in-game interface and a collection
-of menu categories.
+featuring a custom in-game interface and multiple
+menu categories.
 </p>
 
-<div class="meta">
+<div class="tags">
 <span>PS4</span>
 <span>GTA V</span>
-<span>v1.57</span>
+<span>MOD MENU</span>
+<span>V1.57</span>
 </div>
 
-<div class="open">EXPLORE PROJECT ↗</div>
+<div class="open">VIEW PROJECT ↗</div>
+
 </a>
 
 </div>
@@ -270,4 +347,3 @@ new Date().getFullYear();
 
 </body>
 </html>
-
