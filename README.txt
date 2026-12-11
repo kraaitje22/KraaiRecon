@@ -1,11 +1,10 @@
-KRAAI RECON website
+KRAAI RECON website update
 
-1. Open index.html in a browser to preview the site.
-2. Upload index.html to your web host to publish it.
-3. In the script at the bottom of index.html:
-   - Change SITE_NAME from "KRAAI" to "CROW" if you prefer.
-   - Set PKG_URL to the direct URL of your public PS4 PKG.
-   - Update VERSION to the release version.
-4. YouTube and Discord links are already configured.
 
-The download button stays disabled until PKG_URL is set.
+Included:
+- Embedded 62-second showcase video
+- Feature descriptions based on the visible v0.8.1 demo
+- Existing YouTube and Discord links
+- Download button remains disabled until a public PKG URL is configured
+
+
