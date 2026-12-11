@@ -1,439 +1,89 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090a09">
 <meta name="description" content="Kraaitje Menu - GTA V mod menu for PlayStation 4.">
 <title>Kraaitje Menu | KRAAI Projects</title>
-
 <style>
-:root {
-  --bg:#090a09;
-  --panel:#151610;
-  --gold:#d6ad55;
-  --gold2:#f0d18a;
-  --text:#f2f0e9;
-  --muted:#a5a397;
-  --line:rgba(214,173,85,.23);
-}
-
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  line-height:1.6;
-}
-
-a {color:inherit;text-decoration:none}
-
-.wrap {
-  width:min(1080px,calc(100% - 40px));
-  margin:auto;
-}
-
-header {
-  position:sticky;
-  top:0;
-  z-index:5;
-  background:rgba(9,10,9,.94);
-  border-bottom:1px solid var(--line);
-}
-
-nav {
-  height:74px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-
-.brand {
-  font-weight:900;
-  letter-spacing:3px;
-}
-
-.brand span,.gold {color:var(--gold)}
-
-.links {
-  display:flex;
-  gap:25px;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.links a:hover {color:var(--gold)}
-
-.btn {
-  display:inline-block;
-  padding:11px 17px;
-  border:1px solid var(--gold);
-  border-radius:4px;
-  color:var(--gold2);
-  font-size:12px;
-  font-weight:bold;
-}
-
-.btn:hover {
-  background:rgba(214,173,85,.1);
-}
-
-.hero {
-  padding:100px 0 75px;
-  border-bottom:1px solid var(--line);
-  background:radial-gradient(
-    ellipse at 80% 20%,
-    rgba(214,173,85,.12),
-    transparent 45%
-  );
-}
-
-.eyebrow {
-  color:var(--gold);
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:3px;
-}
-
-h1 {
-  font-size:clamp(48px,8vw,82px);
-  letter-spacing:-4px;
-  line-height:1;
-  margin:20px 0;
-}
-
-h1 span {color:var(--gold)}
-
-.lead {
-  max-width:620px;
-  color:var(--muted);
-  font-size:17px;
-}
-
-.meta {
-  display:flex;
-  gap:30px;
-  flex-wrap:wrap;
-  margin-top:35px;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.meta strong {
-  display:block;
-  color:white;
-  font-size:13px;
-}
-
-section {padding:75px 0}
-
-.heading {margin-bottom:30px}
-
-h2 {
-  font-size:36px;
-  margin:8px 0;
-}
-
-.heading p {
-  color:var(--muted);
-  font-size:14px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:13px;
-}
-
-.item {
-  display:flex;
-  align-items:center;
-  gap:18px;
-  padding:20px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:5px;
-  transition:.2s;
-}
-
-.item:hover {
-  border-color:var(--gold);
-  transform:translateY(-2px);
-}
-
-.number {
-  color:var(--gold);
-  font-size:12px;
-  font-weight:bold;
-  min-width:35px;
-}
-
-.item h3 {
-  margin:0;
-  font-size:16px;
-}
-
-.item p {
-  margin:3px 0 0;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.note {
-  padding:25px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:5px;
-  color:var(--muted);
-  font-size:14px;
-}
-
-footer {
-  padding:25px 0;
-  border-top:1px solid var(--line);
-  color:var(--muted);
-  font-size:12px;
-}
-
-@media(max-width:650px) {
-  .links {
-    gap:12px;
-    font-size:11px;
-  }
-
-  .grid {grid-template-columns:1fr}
-  .hero {padding:70px 0}
-  h2 {font-size:29px}
-  .meta {gap:17px}
-}
-.projects-btn {
-    display: inline-block;
-    padding: 9px 18px;
-    border: 1px solid #d6ad55;
-    border-radius: 5px;
-    color: #d6ad55;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: .2s;
-}
-
-.projects-btn:hover {
-    background: #d6ad55;
-    color: #090a09;
-}
+:root{--bg:#090a09;--panel:#151610;--gold:#d6ad55;--gold2:#f0d18a;--text:#f2f0e9;--muted:#a5a397;--line:rgba(214,173,85,.23)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(9,10,9,.94);border-bottom:1px solid var(--line)}
+nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:900;letter-spacing:3px}.brand span,.gold{color:var(--gold)}
+.links{display:flex;gap:25px;color:var(--muted);font-size:13px}.links a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:10px 17px;border:1px solid var(--gold);border-radius:5px;color:var(--gold2);font-size:12px;font-weight:bold;letter-spacing:1px;transition:.2s}
+.btn:hover{background:var(--gold);color:#090a09}
+.hero{padding:100px 0 75px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 80% 20%,rgba(214,173,85,.12),transparent 45%)}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(48px,8vw,82px);letter-spacing:-4px;line-height:1;margin:20px 0}
+h1 span{color:var(--gold)}.lead{max-width:620px;color:var(--muted);font-size:17px}
+.meta{display:flex;gap:30px;flex-wrap:wrap;margin-top:35px;color:var(--muted);font-size:12px}
+.meta strong{display:block;color:white;font-size:13px}
+section{padding:75px 0}.heading{margin-bottom:30px}
+h2{font-size:36px;margin:8px 0}.heading p{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.item{display:flex;align-items:center;gap:18px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:5px;transition:.2s}
+.item:hover{border-color:var(--gold);transform:translateY(-2px)}
+.number{color:var(--gold);font-size:12px;font-weight:bold;min-width:35px}
+.item h3{margin:0;font-size:16px}.item p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.note{padding:25px;background:var(--panel);border:1px solid var(--line);border-radius:5px;color:var(--muted);font-size:14px}
+footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:650px){.links{display:none}.grid{grid-template-columns:1fr}.hero{padding:70px 0}h2{font-size:29px}.meta{gap:17px}}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="wrap">
-<nav>
-
-<a class="brand" href="index.html">
-KRAAI<span>.</span>
-</a>
-
-<div class="links">
-  <a href="projects.html">PROJECTS</a>
-  <a href="#features">FEATURES</a>
-  <a href="#about">ABOUT</a>
-</div>
-<a class="btn"
-href="https://discord.gg/sKD49hZgFe"
-target="_blank">
-DISCORD ↗
-</a>
-
-</nav>
-</div>
-</header>
+<header><div class="wrap"><nav>
+<a class="brand" href="index.html">KRAAI<span>.</span></a>
+<div class="links"><a href="#features">FEATURES</a><a href="#about">ABOUT</a></div>
+<a class="btn" href="projects.html">PROJECTS ↗</a>
+</nav></div></header>
 
 <main>
-
-<!-- HERO -->
-
-<section class="hero">
-<div class="wrap">
-
-<div class="eyebrow">
-KRAAI PROJECTS · GRAND THEFT AUTO V
-</div>
-
-<h1>
-Kraaitje <span>Menu.</span>
-</h1>
-
-<p class="lead">
-A GTA V mod menu project for PlayStation 4,
-featuring a custom in-game interface and
-a collection of menu categories.
-</p>
-
+<section class="hero"><div class="wrap">
+<div class="eyebrow">KRAAI PROJECTS · GRAND THEFT AUTO V</div>
+<h1>Kraaitje <span>Menu.</span></h1>
+<p class="lead">A GTA V mod menu project for PlayStation 4, featuring a custom in-game interface and a collection of menu categories.</p>
 <div class="meta">
-
-<div>
-<strong>VERSION</strong>
-v1.57
+<div><strong>VERSION</strong>v1.57</div>
+<div><strong>PLATFORM</strong>PlayStation 4</div>
+<div><strong>GAME</strong>Grand Theft Auto V</div>
+<div><strong>STATUS</strong>In development</div>
 </div>
+</div></section>
 
-<div>
-<strong>PLATFORM</strong>
-PlayStation 4
-</div>
-
-<div>
-<strong>GAME</strong>
-Grand Theft Auto V
-</div>
-
-<div>
-<strong>STATUS</strong>
-In development
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- FEATURES -->
-
-<section id="features">
-<div class="wrap">
-
+<section id="features"><div class="wrap">
 <div class="heading">
-
-<div class="eyebrow">
-MENU OVERVIEW
-</div>
-
+<div class="eyebrow">MENU OVERVIEW</div>
 <h2>Menu categories.</h2>
-
-<p>
-Explore the categories available in Kraaitje Menu.
-</p>
-
+<p>Explore the categories available in Kraaitje Menu.</p>
 </div>
-
 <div class="grid">
-
-<div class="item">
-<span class="number">01</span>
-<div><h3>Player Options</h3></div>
+<div class="item"><span class="number">01</span><div><h3>Player Options</h3></div></div>
+<div class="item"><span class="number">02</span><div><h3>Vehicle Options</h3></div></div>
+<div class="item"><span class="number">03</span><div><h3>Teleport</h3></div></div>
+<div class="item"><span class="number">04</span><div><h3>Weapons</h3></div></div>
+<div class="item"><span class="number">05</span><div><h3>Weather and Time</h3></div></div>
+<div class="item"><span class="number">06</span><div><h3>Online Players</h3></div></div>
+<div class="item"><span class="number">07</span><div><h3>All Players</h3></div></div>
+<div class="item"><span class="number">08</span><div><h3>Recovery</h3></div></div>
+<div class="item"><span class="number">09</span><div><h3>Casino / Perico Heist</h3></div></div>
+<div class="item"><span class="number">10</span><div><h3>Spawner</h3></div></div>
+<div class="item"><span class="number">11–13</span><div><h3>Additional categories</h3></div></div>
 </div>
+</div></section>
 
-<div class="item">
-<span class="number">02</span>
-<div><h3>Vehicle Options</h3></div>
-</div>
-
-<div class="item">
-<span class="number">03</span>
-<div><h3>Teleport</h3></div>
-</div>
-
-<div class="item">
-<span class="number">04</span>
-<div><h3>Weapons</h3></div>
-</div>
-
-<div class="item">
-<span class="number">05</span>
-<div><h3>Weather and Time</h3></div>
-</div>
-
-<div class="item">
-<span class="number">06</span>
-<div><h3>Online Players</h3></div>
-</div>
-
-<div class="item">
-<span class="number">07</span>
-<div><h3>All Players</h3></div>
-</div>
-
-<div class="item">
-<span class="number">08</span>
-<div><h3>Recovery</h3></div>
-</div>
-
-<div class="item">
-<span class="number">09</span>
-<div><h3>Casino / Perico Heist</h3></div>
-</div>
-
-<div class="item">
-<span class="number">10</span>
-<div><h3>Spawner</h3></div>
-</div>
-
-<div class="item">
-<span class="number">11–13</span>
-<div><h3>Additional categories</h3></div>
-</div>
-
-</div>
-</div>
-</section>
-
-<!-- ABOUT -->
-
-<section id="about">
-<div class="wrap">
-
-<div class="heading">
-
-<div class="eyebrow">
-ABOUT THE PROJECT
-</div>
-
-<h2>Made by KRAAI.</h2>
-
-</div>
-
-<div class="note">
-
-<strong class="gold">
-Kraaitje Menu · v1.57
-</strong>
-
-<br><br>
-
-An independent GTA V mod menu project
-for PlayStation 4. More information,
-screenshots and release details will be
-added as development continues.
-
-</div>
-</div>
-</section>
-
+<section id="about"><div class="wrap">
+<div class="heading"><div class="eyebrow">ABOUT THE PROJECT</div><h2>Made by KRAAI.</h2></div>
+<div class="note"><strong class="gold">Kraaitje Menu · v1.57</strong><br><br>An independent GTA V mod menu project for PlayStation 4. More information, screenshots and release details will be added as development continues.</div>
+</div></section>
 </main>
 
-<!-- FOOTER -->
-
-<footer>
-<div class="wrap">
-
-© <span id="year"></span>
-<span class="gold">KRAAI PROJECTS</span>
-· Independent project.
-
-</div>
-</footer>
-
-<script>
-document.getElementById("year").textContent =
-new Date().getFullYear();
-</script>
-
+<footer><div class="wrap">© <span id="year"></span> <span class="gold">KRAAI PROJECTS</span> · Independent project.</div></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
