@@ -16,6 +16,7 @@
     .navlinks{display:flex;gap:25px;color:var(--muted);font-size:12px}.navlinks a:hover,.social:hover{color:var(--gold2)}.navright{display:flex;align-items:center;gap:17px}.social{font-size:12px;color:var(--muted)}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border:1px solid var(--gold);border-radius:5px;background:var(--gold);color:#17130a;font-size:12px;font-weight:850;letter-spacing:.06em;transition:.2s}
     .btn:hover{background:var(--gold2);transform:translateY(-2px)}.btn.outline{background:transparent;color:var(--gold2)}.btn.outline:hover{background:rgba(214,173,85,.1)}
+    .mobile-project-btn{display:none;align-items:center;justify-content:center;padding:10px 13px;border:1px solid var(--gold);border-radius:5px;color:var(--gold2);font-size:11px;font-weight:850;letter-spacing:.06em;white-space:nowrap}
     .hero{position:relative;overflow:hidden;padding:105px 0 86px;border-bottom:1px solid var(--line)}.hero:before{content:"";position:absolute;width:620px;height:620px;right:-150px;top:-210px;border:1px solid rgba(214,173,85,.13);border-radius:50%;box-shadow:0 0 0 45px rgba(214,173,85,.025),0 0 0 95px rgba(214,173,85,.018)}
     .hero:after{content:"";position:absolute;width:360px;height:360px;right:-20px;top:-80px;border:1px solid rgba(214,173,85,.12);border-radius:50%}
     .eyebrow{color:var(--gold);font-size:10px;font-weight:850;letter-spacing:.22em;text-transform:uppercase}h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.065em;margin:19px 0 22px;max-width:760px}h1 em{font-style:normal;color:var(--gold)}
@@ -34,7 +35,7 @@
     .community{display:grid;grid-template-columns:1fr 1fr;gap:14px}.community a{display:flex;justify-content:space-between;align-items:center;padding:25px;border:1px solid var(--line);background:var(--panel);border-radius:7px;transition:.2s}
     .community a:hover{border-color:var(--gold);transform:translateY(-2px)}.community strong{display:block;font-size:17px}.community small{color:var(--muted)}.arrow{color:var(--gold);font-size:22px}
     footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.gold{color:var(--gold)}
-    @media(max-width:760px){.navlinks{display:none}.social{display:none}.hero{padding:78px 0 65px}.grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}.feature-list{grid-template-columns:1fr}.download{display:block}.download .btn{margin-top:22px}.community{grid-template-columns:1fr}.hero-meta{gap:18px;flex-wrap:wrap}}
+    @media(max-width:760px){.navlinks{display:none}.social{display:none}.mobile-project-btn{display:inline-flex}.navright{gap:9px}.navright .btn{padding:10px 12px;font-size:10px}.hero{padding:78px 0 65px}.grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}.feature-list{grid-template-columns:1fr}.download{display:block}.download .btn{margin-top:22px}.community{grid-template-columns:1fr}.hero-meta{gap:18px;flex-wrap:wrap}}
     .firmware-section {
       padding: 75px 0;
       border-top: 1px solid var(--line);
@@ -67,7 +68,7 @@
     <a class="brand" href="#top" aria-label="Home">KRAAI<span>.</span></a>
     <div class="navlinks"><a href="projects.html">PROJECTS</a><a href="#showcase">SHOWCASE</a><a href="#features">FEATURES</a><a href="#download">DOWNLOAD</a><a href="#community">COMMUNITY</a> -->
     </div>
-    <div class="navright"><a class="social" href="https://www.youtube.com/@opensourcerz" target="_blank" rel="noopener">YOUTUBE ↗</a><a class="btn outline" href="https://discord.gg/sKD49hZgFe" target="_blank" rel="noopener">JOIN DISCORD</a></div>
+    <div class="navright"><a class="mobile-project-btn" href="projects.html">PROJECTS ↗</a><a class="social" href="https://www.youtube.com/@opensourcerz" target="_blank" rel="noopener">YOUTUBE ↗</a><a class="btn outline" href="https://discord.gg/sKD49hZgFe" target="_blank" rel="noopener">JOIN DISCORD</a></div>
   </nav></div></header>
   <main id="top">
     <section class="hero"><div class="wrap">
