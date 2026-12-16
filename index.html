@@ -60,13 +60,32 @@
       margin-top: 18px;
     }
 
+
+    /* KRAAI RECON V1.00 interactive preview */
+    .preview-shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:440px;background:linear-gradient(145deg,#11130f,#090a09);border:1px solid rgba(214,173,85,.32);border-radius:9px;overflow:hidden;box-shadow:0 22px 65px rgba(0,0,0,.3)}
+    .preview-side{padding:20px 14px;background:rgba(18,20,16,.96);border-right:1px solid var(--line);max-height:590px;overflow-y:auto}
+    .preview-brand{padding:5px 10px 17px;color:var(--gold2);font-weight:900;letter-spacing:.14em;font-size:13px;border-bottom:1px solid var(--line);margin-bottom:13px}
+    .preview-label{padding:12px 10px 6px;color:#8f8c7d;font-size:9px;font-weight:850;letter-spacing:.16em}
+    .preview-item{display:block;width:100%;text-align:left;padding:9px 10px;margin:2px 0;border:1px solid transparent;border-radius:4px;background:transparent;color:#c9c7bc;font:600 12px/1.35 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+    .preview-item:hover,.preview-item.active{color:var(--gold2);background:rgba(214,173,85,.1);border-color:rgba(214,173,85,.28)}
+    .preview-main{padding:27px 30px;display:flex;flex-direction:column;min-width:0}
+    .preview-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-bottom:17px;border-bottom:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.12em}
+    .preview-tag{color:var(--gold2);border:1px solid var(--line);padding:5px 9px;border-radius:3px;white-space:nowrap}
+    .preview-content{padding:34px 5px;flex:1}
+    .preview-content h3{font-size:clamp(25px,3vw,36px);letter-spacing:-.035em;margin:10px 0;color:var(--text)}
+    .preview-content p{max-width:560px;color:#b8b6aa;font-size:14px;line-height:1.75}
+    .preview-hint{margin-top:27px;padding:13px 15px;border-left:2px solid var(--gold);background:rgba(214,173,85,.06);color:#c4c0b1;font-size:12px}
+    .preview-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#898779;font-size:10px;letter-spacing:.08em;border-top:1px solid var(--line);padding-top:14px}
+    .preview-disclaimer{margin-top:13px;color:var(--muted);font-size:11px}
+    @media(max-width:760px){.preview-shell{grid-template-columns:1fr}.preview-side{border-right:0;border-bottom:1px solid var(--line);max-height:350px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.preview-brand,.preview-label{grid-column:1/-1}.preview-item{font-size:11px}.preview-main{padding:20px}.preview-content{padding:24px 2px}}
+
  </style>
 </head>
 <body>
   <div class="topline"></div>
   <header><div class="wrap"><nav>
     <a class="brand" href="#top" aria-label="Home">KRAAI<span>.</span></a>
-    <div class="navlinks"><a href="projects.html">PROJECTS</a><a href="#showcase">SHOWCASE</a><a href="#preview">V1.00 PREVIEW</a><a href="#features">FEATURES</a><a href="#download">DOWNLOAD</a><a href="#community">COMMUNITY</a> -->
+    <div class="navlinks"><a href="projects.html">PROJECTS</a><a href="#showcase">SHOWCASE</a><a href="#preview">V1.00 PREVIEW</a><a href="#features">FEATURES</a><a href="#download">DOWNLOAD</a><a href="#community">COMMUNITY</a>
     </div>
     <div class="navright"><a class="mobile-project-btn" href="projects.html">PROJECTS ↗</a><a class="social" href="https://www.youtube.com/@opensourcerz" target="_blank" rel="noopener">YOUTUBE ↗</a><a class="btn outline" href="https://discord.gg/sKD49hZgFe" target="_blank" rel="noopener">JOIN DISCORD</a></div>
   </nav></div></header>
@@ -126,7 +145,7 @@
         </aside>
         <div class="preview-main">
           <div class="preview-top"><span id="previewGroup">RECON & NETWORK</span><span class="preview-tag">V1.00 · MENU PREVIEW</span></div>
-          <div class="preview-content"><div class="eyebrow">SELECTED MODULE</div><h3 id="previewTitle">DNS Lookup</h3><p id="previewDescription">Resolve domain names and inspect DNS records from the console interface.</p><div class="preview-hint">This is a website preview of the menu layout. Selecting an item does not launch the PS4 function.</div></div>
+          <div class="preview-content"><div class="eyebrow">SELECTED MODULE</div><h3 id="previewTitle">DNS Lookup</h3><p id="previewDescription">Resolve domain names and inspect DNS records from the console interface.</p><div class="preview-hint">KRAAI RECON V1.00 · MODULE OVERVIEW</div></div>
           <div class="preview-bottom"><span>KRAAI RECON · PLAYSTATION 4</span><span id="previewCount">01 / 20 OPTIONS</span></div>
         </div>
       </div>
