@@ -25,7 +25,7 @@
     .showcase{background:linear-gradient(145deg,#15150f,#0d0e0c);border:1px solid rgba(214,173,85,.3);border-radius:9px;padding:14px;box-shadow:0 20px 70px rgba(0,0,0,.24)}
     video{display:block;width:100%;max-height:650px;background:#000;border-radius:5px}.video-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 5px 2px;color:var(--muted);font-size:12px}
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:7px;overflow:hidden}
-    .card img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;border-bottom:1px solid var(--line);background:#000}.card-body{padding:20px 21px 22px}
+    .card img,.card .tool-shot{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;border-bottom:1px solid var(--line);background:#000}.card-body{padding:20px 21px 22px}
     .num{color:var(--gold);font-size:10px;letter-spacing:.15em;font-weight:850}.card h3{margin:10px 0 7px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}
     .feature-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.feature{padding:18px 20px;border:1px solid var(--line);background:var(--panel);border-radius:6px}.feature strong{display:block;font-size:14px}.feature span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
     .download{background:linear-gradient(120deg,#17160f,#10110e 65%);border:1px solid rgba(214,173,85,.35);border-radius:9px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:25px}
@@ -93,24 +93,36 @@
     </div></section>
 
     <section id="features"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">Feature tour</div><h2>Tools in the build.</h2></div>
+      <div class="section-head"><div><div class="eyebrow">Feature tour · V1.01</div><h2>Tools in the build.</h2></div><p>Every tool shown in the V1.01 demo, with real screenshots captured directly from the showcase video.</p></div>
       <div class="grid">
-        <article class="card"><img src="assets/whois.jpg" alt="KraaiRecon WHOIS lookup screen"><div class="card-body"><div class="num">01 / LOOKUPS</div><h3>DNS lookup & WHOIS</h3><p>Look up domain records and view WHOIS registration information in the PS4 interface.</p></div></article>
-        <article class="card"><img src="assets/http-headers.jpg" alt="KraaiRecon HTTP headers screen"><div class="card-body"><div class="num">02 / WEB</div><h3>HTTP headers</h3><p>Request and display HTTP response headers for a target host.</p></div></article>
-        <article class="card"><img src="assets/dork-helper.jpg" alt="KraaiRecon Dork helper categories"><div class="card-body"><div class="num">03 / SEARCH</div><h3>Dork helper</h3><p>Organized search-query categories for documents, directories, login pages, subdomains, errors, mentions and code.</p></div></article>
-        <article class="card"><img src="assets/system-stats.jpg" alt="KraaiRecon system and network statistics"><div class="card-body"><div class="num">04 / SYSTEM</div><h3>System & network stats</h3><p>View console firmware, app uptime, CPU information and available network-interface details.</p></div></article>
-        <article class="card"><img src="assets/utilities.jpg" alt="KraaiRecon utilities demo"><div class="card-body"><div class="num">05 / UTILITIES</div><h3>Utilities</h3><p>Demonstrated helpers include Base64, CRC32, URL encoding/decoding, hexadecimal conversion and timestamp decoding.</p></div></article>
-        <article class="card"><img src="assets/controller-test.jpg" alt="KraaiRecon controller test"><div class="card-body"><div class="num">06 / INPUT</div><h3>Controller test</h3><p>Test controller buttons, sticks, triggers and touchpad input from within the app.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="4" aria-label="DNS lookup screenshot"></canvas><div class="card-body"><div class="num">01 / LOOKUP</div><h3>DNS lookup</h3><p>Resolve a hostname and display its DNS information.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="8" aria-label="WHOIS lookup screenshot"></canvas><div class="card-body"><div class="num">02 / LOOKUP</div><h3>WHOIS</h3><p>Retrieve domain registration and WHOIS details.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="10" aria-label="TCP ping screenshot"></canvas><div class="card-body"><div class="num">03 / NETWORK</div><h3>TCP ping</h3><p>Check connectivity to a host and chosen port.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="14" aria-label="Port scan screenshot"></canvas><div class="card-body"><div class="num">04 / NETWORK</div><h3>Port scan</h3><p>Scan a target host for accessible ports. Use only on systems you own or have permission to test.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="16" aria-label="HTTP headers screenshot"></canvas><div class="card-body"><div class="num">05 / WEB</div><h3>HTTP headers</h3><p>Request and inspect HTTP response headers.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="18" aria-label="RDAP screenshot"></canvas><div class="card-body"><div class="num">06 / LOOKUP</div><h3>RDAP</h3><p>Look up domain registration data through RDAP.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="22" aria-label="IP lookup screenshot"></canvas><div class="card-body"><div class="num">07 / LOOKUP</div><h3>IP lookup</h3><p>Inspect public IP and host information.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="26" aria-label="Subdomains screenshot"></canvas><div class="card-body"><div class="num">08 / DISCOVERY</div><h3>Subdomains</h3><p>Find subdomain names associated with a domain using certificate data.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="30" aria-label="InternetDB screenshot"></canvas><div class="card-body"><div class="num">09 / INTELLIGENCE</div><h3>InternetDB</h3><p>Query InternetDB for public host and service information.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="32" aria-label="SSL certificates screenshot"></canvas><div class="card-body"><div class="num">10 / WEB</div><h3>SSL certificates</h3><p>Inspect certificate-related information for a hostname.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="38" aria-label="Dork helper screenshot"></canvas><div class="card-body"><div class="num">11 / SEARCH</div><h3>Dork helper</h3><p>Browse query categories for documents, directories, logins, subdomains, errors, people and code.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="24" aria-label="Saved files screenshot"></canvas><div class="card-body"><div class="num">12 / FILES</div><h3>Saved files</h3><p>Open the app's saved output folder and review stored files.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="42" aria-label="Settings screenshot"></canvas><div class="card-body"><div class="num">13 / SETTINGS</div><h3>Settings</h3><p>Configure theme, port-scan timeout, TCP ping attempts, browser and keyboard options, and certificate error handling.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="46" aria-label="Core self-test screenshot"></canvas><div class="card-body"><div class="num">14 / DIAGNOSTICS</div><h3>Core self-test</h3><p>Run the built-in core diagnostics from the main menu.</p></div></article>
+        <article class="card"><canvas class="tool-shot" data-time="48" aria-label="About and status screenshot"></canvas><div class="card-body"><div class="num">15 / SYSTEM</div><h3>About / status</h3><p>View build, core, pad, network and internet status plus project links.</p></div></article>
       </div>
       <div style="height:14px"></div>
       <div class="feature-list">
-        <div class="feature"><strong>TCP ping</strong><span>Configure a host and port, then run a connectivity check.</span></div>
+        <div class="feature"><strong>Import CSV</strong><span>Browse for and import CSV data.</span></div>
+        <div class="feature"><strong>System & network stats</strong><span>View console, app and network-interface details.</span></div>
+        <div class="feature"><strong>Utilities</strong><span>Base64, CRC32, URL encode/decode, hexadecimal conversion and timestamp decoding.</span></div>
+        <div class="feature"><strong>Controller test</strong><span>Test buttons, sticks, triggers and touchpad input.</span></div>
         <div class="feature"><strong>History & reports</strong><span>Review recent activity and save reports.</span></div>
-        <div class="feature"><strong>Saved files & CSV import</strong><span>Access saved output and browse for CSV files to import.</span></div>
-        <div class="feature"><strong>Core self-test</strong><span>Run the built-in core self-test from the main menu.</span></div>
-        <div class="feature"><strong>Settings</strong><span>Adjust the interface theme and available tool settings.</span></div>
-        <div class="feature"><strong>About / status</strong><span>Check build, toolchain, controller and network initialization status.</span></div>
+        <div class="feature"><strong>Saved files</strong><span>Access saved output from the app's data folder.</span></div>
       </div>
+      <video id="toolShotSource" muted playsinline preload="auto" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+        <source src="assets/20261216_132946_00459656.mp4" type="video/mp4">
+      </video>
     </div></section>
 
 
@@ -166,6 +178,33 @@
     document.querySelector(".brand").innerHTML = SITE_NAME + '<span>.</span>';
     document.getElementById("year").textContent = new Date().getFullYear();
 //
+    // Capture actual tool-screen frames from the showcase video for the feature cards.
+    const shotVideo = document.getElementById("toolShotSource");
+    const shotCanvases = [...document.querySelectorAll(".tool-shot")];
+    shotVideo.addEventListener("loadedmetadata", () => {
+      shotCanvases.forEach(canvas => {
+        const time = Number(canvas.dataset.time);
+        const capture = () => {
+          canvas.width = 1280; canvas.height = 720;
+          canvas.getContext("2d").drawImage(shotVideo, 0, 0, canvas.width, canvas.height);
+          shotVideo.removeEventListener("seeked", capture);
+          nextShot();
+        };
+        function nextShot() {}
+      });
+      let index = 0;
+      const captureNext = () => {
+        if (index >= shotCanvases.length) return;
+        const canvas = shotCanvases[index];
+        shotVideo.currentTime = Number(canvas.dataset.time);
+        shotVideo.onseeked = () => {
+          canvas.width = 1280; canvas.height = 720;
+          canvas.getContext("2d").drawImage(shotVideo, 0, 0, 1280, 720);
+          index++; captureNext();
+        };
+      };
+      captureNext();
+    });
     // Pkg thingy here
     const PKG_URL = "https://github.com/kraaitje22/KraaiRecon/releases/download/V1.01/KraaiRecon1.01.pkg";
     const VERSION = "V1.01 OUT NOW";
