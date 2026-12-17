@@ -16,7 +16,6 @@
     .navlinks{display:flex;gap:25px;color:var(--muted);font-size:12px}.navlinks a:hover,.social:hover{color:var(--gold2)}.navright{display:flex;align-items:center;gap:17px}.social{font-size:12px;color:var(--muted)}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border:1px solid var(--gold);border-radius:5px;background:var(--gold);color:#17130a;font-size:12px;font-weight:850;letter-spacing:.06em;transition:.2s}
     .btn:hover{background:var(--gold2);transform:translateY(-2px)}.btn.outline{background:transparent;color:var(--gold2)}.btn.outline:hover{background:rgba(214,173,85,.1)}
-    .mobile-project-btn{display:none;align-items:center;justify-content:center;padding:10px 13px;border:1px solid var(--gold);border-radius:5px;color:var(--gold2);font-size:11px;font-weight:850;letter-spacing:.06em;white-space:nowrap}
     .hero{position:relative;overflow:hidden;padding:105px 0 86px;border-bottom:1px solid var(--line)}.hero:before{content:"";position:absolute;width:620px;height:620px;right:-150px;top:-210px;border:1px solid rgba(214,173,85,.13);border-radius:50%;box-shadow:0 0 0 45px rgba(214,173,85,.025),0 0 0 95px rgba(214,173,85,.018)}
     .hero:after{content:"";position:absolute;width:360px;height:360px;right:-20px;top:-80px;border:1px solid rgba(214,173,85,.12);border-radius:50%}
     .eyebrow{color:var(--gold);font-size:10px;font-weight:850;letter-spacing:.22em;text-transform:uppercase}h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.065em;margin:19px 0 22px;max-width:760px}h1 em{font-style:normal;color:var(--gold)}
@@ -35,7 +34,7 @@
     .community{display:grid;grid-template-columns:1fr 1fr;gap:14px}.community a{display:flex;justify-content:space-between;align-items:center;padding:25px;border:1px solid var(--line);background:var(--panel);border-radius:7px;transition:.2s}
     .community a:hover{border-color:var(--gold);transform:translateY(-2px)}.community strong{display:block;font-size:17px}.community small{color:var(--muted)}.arrow{color:var(--gold);font-size:22px}
     footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.gold{color:var(--gold)}
-    @media(max-width:760px){.navlinks{display:none}.social{display:none}.mobile-project-btn{display:inline-flex}.navright{gap:9px}.navright .btn{padding:10px 12px;font-size:10px}.hero{padding:78px 0 65px}.grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}.feature-list{grid-template-columns:1fr}.download{display:block}.download .btn{margin-top:22px}.community{grid-template-columns:1fr}.hero-meta{gap:18px;flex-wrap:wrap}}
+    @media(max-width:760px){.navlinks{display:none}.social{display:none}.hero{padding:78px 0 65px}.grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}.feature-list{grid-template-columns:1fr}.download{display:block}.download .btn{margin-top:22px}.community{grid-template-columns:1fr}.hero-meta{gap:18px;flex-wrap:wrap}}
     .firmware-section {
       padding: 75px 0;
       border-top: 1px solid var(--line);
@@ -60,42 +59,15 @@
       margin-top: 18px;
     }
 
-
-    /* KRAAI RECON V1.00 interactive preview */
-    .preview-shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:440px;background:linear-gradient(145deg,#11130f,#090a09);border:1px solid rgba(214,173,85,.32);border-radius:9px;overflow:hidden;box-shadow:0 22px 65px rgba(0,0,0,.3)}
-    .preview-side{padding:20px 14px;background:rgba(18,20,16,.96);border-right:1px solid var(--line);max-height:590px;overflow-y:auto}
-    .preview-brand{padding:5px 10px 17px;color:var(--gold2);font-weight:900;letter-spacing:.14em;font-size:13px;border-bottom:1px solid var(--line);margin-bottom:13px}
-    .preview-label{padding:12px 10px 6px;color:#8f8c7d;font-size:9px;font-weight:850;letter-spacing:.16em}
-    .preview-item{display:block;width:100%;text-align:left;padding:9px 10px;margin:2px 0;border:1px solid transparent;border-radius:4px;background:transparent;color:#c9c7bc;font:600 12px/1.35 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
-    .preview-item:hover,.preview-item.active{color:var(--gold2);background:rgba(214,173,85,.1);border-color:rgba(214,173,85,.28)}
-    .preview-main{padding:27px 30px;display:flex;flex-direction:column;min-width:0}
-    .preview-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-bottom:17px;border-bottom:1px solid var(--line);color:var(--muted);font-size:10px;letter-spacing:.12em}
-    .preview-tag{color:var(--gold2);border:1px solid var(--line);padding:5px 9px;border-radius:3px;white-space:nowrap}
-    .preview-demo{margin:18px 0 0;padding:10px;background:#050605;border:1px solid var(--line);border-radius:6px}.preview-demo-label{padding:2px 3px 9px;color:var(--gold2);font-size:9px;font-weight:850;letter-spacing:.16em}.preview-demo video{width:100%;max-height:300px;object-fit:contain}.preview-content{padding:24px 5px;flex:1}
-    .preview-content h3{font-size:clamp(25px,3vw,36px);letter-spacing:-.035em;margin:10px 0;color:var(--text)}
-    .preview-content p{max-width:560px;color:#b8b6aa;font-size:14px;line-height:1.75}
-    .preview-hint{margin-top:27px;padding:13px 15px;border-left:2px solid var(--gold);background:rgba(214,173,85,.06);color:#c4c0b1;font-size:12px}
-    .preview-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#898779;font-size:10px;letter-spacing:.08em;border-top:1px solid var(--line);padding-top:14px}
-    .preview-disclaimer{margin-top:13px;color:var(--muted);font-size:11px}
-    @media(max-width:760px){.preview-shell{grid-template-columns:1fr}.preview-side{border-right:0;border-bottom:1px solid var(--line);max-height:350px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.preview-brand,.preview-label{grid-column:1/-1}.preview-item{font-size:11px}.preview-main{padding:20px}.preview-content{padding:24px 2px}}
-
-
-    /* Dark scrollbar to match the KRAAI theme */
-    *{scrollbar-width:thin;scrollbar-color:#51452d #090a09}
-    *::-webkit-scrollbar{width:9px;height:9px}
-    *::-webkit-scrollbar-track{background:#090a09}
-    *::-webkit-scrollbar-thumb{background:#51452d;border:2px solid #090a09;border-radius:10px}
-    *::-webkit-scrollbar-thumb:hover{background:#8c713d}
-
  </style>
 </head>
 <body>
   <div class="topline"></div>
   <header><div class="wrap"><nav>
     <a class="brand" href="#top" aria-label="Home">KRAAI<span>.</span></a>
-    <div class="navlinks"><a href="projects.html">PROJECTS</a><a href="#showcase">SHOWCASE</a><a href="#preview">V1.00 PREVIEW</a><a href="#features">FEATURES</a><a href="#download">DOWNLOAD</a><a href="#community">COMMUNITY</a>
+    <div class="navlinks"><a href="projects.html">PROJECTS</a><a href="#showcase">SHOWCASE</a><a href="#features">FEATURES</a><a href="#download">DOWNLOAD</a><a href="#community">COMMUNITY</a> -->
     </div>
-    <div class="navright"><a class="mobile-project-btn" href="projects.html">PROJECTS ↗</a><a class="social" href="https://www.youtube.com/@opensourcerz" target="_blank" rel="noopener">YOUTUBE ↗</a><a class="btn outline" href="https://discord.gg/sKD49hZgFe" target="_blank" rel="noopener">JOIN DISCORD</a></div>
+    <div class="navright"><a class="social" href="https://www.youtube.com/@opensourcerz" target="_blank" rel="noopener">YOUTUBE ↗</a><a class="btn outline" href="https://discord.gg/sKD49hZgFe" target="_blank" rel="noopener">JOIN DISCORD</a></div>
   </nav></div></header>
   <main id="top">
     <section class="hero"><div class="wrap">
@@ -103,62 +75,21 @@
       <h1><span id="projectName">KRAAI</span><br><em>RECON.</em></h1>
       <p class="lead">A reconnaissance toolkit built for the PlayStation 4. Network lookups, diagnostics and practical utilities in one controller-friendly interface.</p>
       <div class="hero-actions"><a class="btn" href="#showcase">WATCH SHOWCASE ↓</a><a class="btn outline" href="#features">EXPLORE FEATURES</a></div>
-      <div class="hero-meta"><div><strong>PLATFORM</strong>PlayStation 4</div><div><strong>BUILD SHOWN</strong>V1.00</div><div><strong>PROJECT TYPE</strong>Homebrew / Utility</div></div>
+      <div class="hero-meta"><div><strong>PLATFORM</strong>PlayStation 4</div><div><strong>BUILD SHOWN</strong>v1.01</div><div><strong>PROJECT TYPE</strong>Homebrew / Utility</div></div>
     </div></section>
 
 
 
 
     <section id="showcase"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">See it in action</div><h2>KRAAI RECON showcase.</h2></div><p>V1.00 demonstration footage from the latest build.</p></div>
+      <div class="section-head"><div><div class="eyebrow">See it in action</div><h2>KRAAI RECON showcase.</h2></div><p>A walkthrough of the v1.01 interface and the functions demonstrated in the video.</p></div>
       <div class="showcase">
         <video controls playsinline preload="metadata" poster="assets/whois.jpg">
-          <source src="assets/20261216_132946_00459656.mp4" type="video/mp4">
+          <source src="assets/kraai-recon-showcase.mp4" type="video/mp4">
           Your browser does not support embedded video.
         </video>
-        <div class="video-caption"><span>BUILD V1.00 · PS4</span><span>Latest demonstration footage</span></div>
+        <div class="video-caption"><span>BUILD v1.01· PS4</span><span>Demonstration footage · Port-scan screen not included</span></div>
       </div>
-    </div></section>
-
-
-    <section id="preview"><div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">Explore the interface</div><h2>Interactive V1.00 preview.</h2></div><p>Browse the tools and menus planned for KRAAI RECON V1.00. Select an item to see a short description.</p></div>
-      <div class="preview-shell">
-        <aside class="preview-side" aria-label="KRAAI RECON preview menu">
-          <div class="preview-brand">KRAAI RECON <span style="color:#858477">/ V1.00</span></div>
-          <div class="preview-label">RECON & NETWORK</div>
-          <button class="preview-item active" data-title="DNS Lookup" data-desc="Resolve domain names and inspect DNS records from the console interface." data-group="RECON & NETWORK">01 · DNS Lookup</button>
-          <button class="preview-item" data-title="WHOIS" data-desc="Review domain registration and registrar information." data-group="RECON & NETWORK">02 · WHOIS</button>
-          <button class="preview-item" data-title="TCP Ping" data-desc="Check whether a host and selected TCP service can be reached." data-group="RECON & NETWORK">03 · TCP Ping</button>
-          <button class="preview-item" data-title="Port Scan" data-desc="A planned network diagnostic option. Use only on systems and networks you own or are authorized to test." data-group="RECON & NETWORK">04 · Port Scan</button>
-          <button class="preview-item" data-title="HTTP Headers" data-desc="Inspect the response headers returned by a website." data-group="RECON & NETWORK">05 · HTTP Headers</button>
-          <button class="preview-item" data-title="RDAP" data-desc="Retrieve registration data through the modern Registration Data Access Protocol." data-group="RECON & NETWORK">06 · RDAP</button>
-          <button class="preview-item" data-title="IP Lookup" data-desc="Look up public IP address information and related network details." data-group="RECON & NETWORK">07 · IP Lookup</button>
-          <div class="preview-label">INTELLIGENCE & WEB</div>
-          <button class="preview-item" data-title="Subdomains" data-desc="Explore subdomain-related lookup functionality." data-group="INTELLIGENCE & WEB">08 · Subdomains</button>
-          <button class="preview-item" data-title="InternetDB" data-desc="View available InternetDB information for a public IP address." data-group="INTELLIGENCE & WEB">09 · InternetDB</button>
-          <button class="preview-item" data-title="SSL Certificates" data-desc="Inspect certificate information associated with a website." data-group="INTELLIGENCE & WEB">10 · SSL Certificates</button>
-          <button class="preview-item" data-title="Dork Helper" data-desc="Browse categorized search-query helpers for research." data-group="INTELLIGENCE & WEB">11 · Dork Helper</button>
-          <div class="preview-label">FILES & REPORTS</div>
-          <button class="preview-item" data-title="Import CSV" data-desc="Import supported CSV files into the application." data-group="FILES & REPORTS">12 · Import CSV</button>
-          <button class="preview-item" data-title="History & Reports" data-desc="Review recent activity and work with saved reports." data-group="FILES & REPORTS">13 · History & Reports</button>
-          <button class="preview-item" data-title="Saved Files" data-desc="Browse files and output saved by the application." data-group="FILES & REPORTS">14 · Saved Files</button>
-          <div class="preview-label">SYSTEM & APP</div>
-          <button class="preview-item" data-title="System & Network Stats" data-desc="View console, application and network status information." data-group="SYSTEM & APP">15 · System & Network Stats</button>
-          <button class="preview-item" data-title="Utilities" data-desc="Open helper tools such as encoding, decoding and conversion utilities." data-group="SYSTEM & APP">16 · Utilities</button>
-          <button class="preview-item" data-title="Controller Test" data-desc="Check controller inputs including buttons, sticks and triggers." data-group="SYSTEM & APP">17 · Controller Test</button>
-          <button class="preview-item" data-title="Core Self-Test" data-desc="Run the application's built-in core diagnostics." data-group="SYSTEM & APP">18 · Core Self-Test</button>
-          <button class="preview-item" data-title="Settings" data-desc="Configure available application preferences and options." data-group="SYSTEM & APP">19 · Settings</button>
-          <button class="preview-item" data-title="About / Status" data-desc="View application version, build details and initialization status." data-group="SYSTEM & APP">20 · About / Status</button>
-        </aside>
-        <div class="preview-main">
-          <div class="preview-top"><span id="previewGroup">RECON & NETWORK</span><span class="preview-tag">V1.00 · MENU PREVIEW</span></div>
-          <div class="preview-demo"><div class="preview-demo-label">V1.00 VIDEO DEMONSTRATION</div><video controls playsinline preload="metadata"><source src="assets/20261216_132946_00459656.mp4" type="video/mp4">Your browser does not support embedded video.</video></div>
-          <div class="preview-content"><div class="eyebrow">SELECTED MODULE</div><h3 id="previewTitle">DNS Lookup</h3><p id="previewDescription">Resolve domain names and inspect DNS records from the console interface.</p><div class="preview-hint">KRAAI RECON V1.00 · MODULE OVERVIEW</div></div>
-          <div class="preview-bottom"><span>KRAAI RECON · PLAYSTATION 4</span><span id="previewCount">01 / 20 OPTIONS</span></div>
-        </div>
-      </div>
-      <p class="preview-disclaimer">V1.00 is a work in progress. Options are being implemented and heavily debugged; availability and behavior may change.</p>
     </div></section>
 
     <section id="features"><div class="wrap">
@@ -214,7 +145,7 @@
 
 
     <section id="download"><div class="wrap"><div class="download">
-      <div><div class="status"><span class="dot"></span> Release information</div><h2>Get the latest build.</h2><p>Beta Out now!.</p><div class="release">BUILD SHOWN: <span class="gold">v0.9.6</span> &nbsp;·&nbsp; FILE: PS4 PKG</div></div>
+      <div><div class="status"><span class="dot"></span> Release information</div><h2>Get the latest build.</h2><p>Beta Out now!.</p><div class="release">BUILD SHOWN: <span class="gold">v1.01</span> &nbsp;·&nbsp; FILE: PS4 PKG</div></div>
       <a class="btn" id="downloadButton" href="#" aria-disabled="true" onclick="return false">COMING SOON</a>
     </div></div></section>
 
@@ -228,30 +159,16 @@
   </main>
   <footer><div class="wrap foot"><span>© <span id="year"></span> <span class="gold">KRAAI RECON</span> · Independent project (NL)</span><span>Not affiliated with or endorsed by Sony Interactive Entertainment.</span></div></footer>
   <script>
-
-    // Interactive website-only menu preview
-    const previewItems = Array.from(document.querySelectorAll(".preview-item"));
-    previewItems.forEach((item, index) => {
-      item.addEventListener("click", () => {
-        previewItems.forEach(button => button.classList.remove("active"));
-        item.classList.add("active");
-        document.getElementById("previewTitle").textContent = item.dataset.title;
-        document.getElementById("previewDescription").textContent = item.dataset.desc;
-        document.getElementById("previewGroup").textContent = item.dataset.group;
-        document.getElementById("previewCount").textContent = String(index + 1).padStart(2, "0") + " / " + previewItems.length + " OPTIONS";
-      });
-    });
-
     // Change SITE_NAME to "CROW" if you decide to rename the project.
     const SITE_NAME = "KRAAI";
     document.title = SITE_NAME + " RECON — PS4 Recon Toolkit";
     document.getElementById("projectName").textContent = SITE_NAME;
     document.querySelector(".brand").innerHTML = SITE_NAME + '<span>.</span>';
     document.getElementById("year").textContent = new Date().getFullYear();
-
+//
     // Add a direct public PKG URL and version when a release is available.
-    const PKG_URL = "https://github.com/kraaitje22/KraaiRecon/releases/download/v0.9.6-beta/KraaiRecon0.9.6.pkg";
-    const VERSION = "V0.9.6 Beta";
+    const PKG_URL = "https://github.com/kraaitje22/KraaiRecon/releases/download/V1.01/KraaiRecon1.01.pkg";
+    const VERSION = "V1.01 OUT NOW";
     document.getElementById("downloadButton").textContent = PKG_URL ? "DOWNLOAD PKG ↓" : "DOWNLOAD";
     if (PKG_URL) {
       const button = document.getElementById("downloadButton");
